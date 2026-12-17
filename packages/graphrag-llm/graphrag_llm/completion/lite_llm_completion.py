@@ -264,7 +264,7 @@ def _create_base_completions(
         if model_config.mock_responses and mock_response is not None:
             new_args["mock_response"] = mock_response
 
-        if json_object and "response_format" not in new_args:
+        if json_object and new_args.get("response_format") is None:
             new_args["response_format"] = {"type": "json_object"}
 
         response = cast(
@@ -292,7 +292,7 @@ def _create_base_completions(
         if model_config.mock_responses and mock_response is not None:
             new_args["mock_response"] = mock_response
 
-        if json_object and "response_format" not in new_args:
+        if json_object and new_args.get("response_format") is None:
             new_args["response_format"] = {"type": "json_object"}
 
         response = await litellm.acompletion(

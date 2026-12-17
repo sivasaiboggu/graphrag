@@ -48,6 +48,7 @@ class QueryState:
                 logger.warning(
                     "Follow-up action is not a string, found type: %s", type(follow_up)
                 )
+                continue
 
             self.add_action(follow_up)
             self.relate_actions(action, follow_up, weight)
